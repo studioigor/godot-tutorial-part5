@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GM="*res://scripts/game_manager.gd"
 Effects="*res://scripts/effects.gd"
+AudioManager="*res://scripts/audio_manager.gd"
 
 [display]
 

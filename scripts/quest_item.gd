@@ -80,6 +80,7 @@ func _on_body_entered(body: Node) -> void:
 
 	_picked = true
 
+	AudioManager.play_sfx("pickup")
 	pickup_area.set_deferred("monitoring", false)
 	pickup_area.set_deferred("monitorable", false)
 

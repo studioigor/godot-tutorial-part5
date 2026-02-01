@@ -127,6 +127,7 @@ func try_turn_in_on_talk() -> bool:
 	if not GM.active_progress.is_completed():
 		return false
 
+	AudioManager.play_sfx("quest_complete")
 	GM.complete_active_quest()
 	return true
 

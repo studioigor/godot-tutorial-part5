@@ -68,6 +68,7 @@ func _physics_process(delta: float) -> void:
 	if input_vector.length() > 0.0:
 		if anim.animation != "walk":
 			anim.play("walk")
+		AudioManager.play_footstep()
 	else:
 		if anim.animation != "default":
 			anim.play("default")
@@ -90,6 +91,7 @@ func _on_damaged(amount: int, attacker: Node2D) -> void:
 	if _dead:
 		return
 
+	AudioManager.play_sfx("player_damage")
 	# ВСЕ РАСЧЁТЫ HP УБРАНЫ: просто говорим GameManager "нанеси урон"
 	gm.apply_damage(amount)
 
@@ -106,6 +108,7 @@ func _on_damaged(amount: int, attacker: Node2D) -> void:
 func attack() -> void:
 	_attacking = true
 	hitbox_shape.disabled = false
+	AudioManager.play_sfx("player_attack")
 	await get_tree().create_timer(attack_duration).timeout
 	hitbox_shape.disabled = true
 	_attacking = false
@@ -134,6 +137,7 @@ func _on_game_over() -> void:
 		return
 	_dead = true
 
+	AudioManager.play_sfx("death")
 	velocity = Vector2.ZERO
 	_knockback_vel = Vector2.ZERO
 

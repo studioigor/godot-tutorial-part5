@@ -111,6 +111,7 @@ func _on_damaged(amount: int, attacker: Node2D) -> void:
 	if _dead:
 		return
 
+	AudioManager.play_sfx("enemy_damage")
 	hp -= amount
 	if hp <= 0:
 		hp = 0
@@ -132,6 +133,7 @@ func die() -> void:
 	_dead = true
 	_player = null
 
+	AudioManager.play_sfx("death")
 	velocity = Vector2.ZERO
 	_knockback_vel = Vector2.ZERO
 
@@ -169,6 +171,7 @@ func _disable_collisions_deferred() -> void:
 func attack() -> void:
 	if _dead:
 		return
+	AudioManager.play_sfx("enemy_attack")
 	hitbox_shape.set_deferred("disabled", false)
 	await get_tree().create_timer(0.2).timeout
 	if is_instance_valid(hitbox_shape):
