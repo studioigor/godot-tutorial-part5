@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://cmgn7rkp0btkb"]
+[gd_scene load_steps=18 format=4 uid="uid://cmgn7rkp0btkb"]
 
 [ext_resource type="PackedScene" uid="uid://brqbx0dxbd6ex" path="res://scenes/tile_map.tscn" id="1_014kd"]
 [ext_resource type="PackedScene" uid="uid://c5tdcjg1dh3hr" path="res://scenes/player.tscn" id="2_4nkto"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dkvklb8q6kacy" path="res://assets/graphics/items and trap_animation/chest/chest_3.png" id="8_15mv3"]
 [ext_resource type="Script" uid="uid://dmbgub74eymf2" path="res://scripts/change_level.gd" id="9_e3sih"]
 [ext_resource type="Texture2D" uid="uid://bog4o6kgusq7h" path="res://assets/graphics/Character_animation/monsters_idle/skeleton1/v2/skeleton_v2_4.png" id="9_go7sj"]
+[ext_resource type="Script" uid="uid://8o2577f5pw3t" path="res://scripts/OpenLlmNpc.gd" id="12_go7sj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e3sih"]
 size = Vector2(12, 6)
@@ -87,9 +88,12 @@ position = Vector2(7.5, 0)
 shape = SubResource("RectangleShape2D_2y5yt")
 
 [node name="NPC" type="CharacterBody2D" parent="."]
+process_mode = 3
 position = Vector2(106, 37)
 script = ExtResource("6_2y5yt")
+npc_name = "Скелет"
 quest_to_give = ExtResource("7_2os1m")
+quest_done_key = null
 
 [node name="InteractArea" type="Area2D" parent="NPC"]
 collision_layer = 0
@@ -117,6 +121,60 @@ shape = SubResource("CircleShape2D_e3sih")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="NPC"]
 
+[node name="ChatPanel" type="PanelContainer" parent="NPC/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="NPC/CanvasLayer/ChatPanel"]
+layout_mode = 2
+
+[node name="ChatLog" type="RichTextLabel" parent="NPC/CanvasLayer/ChatPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(1, 1, 0.29411766, 1)
+fit_content = true
+scroll_active = false
+vertical_alignment = 2
+
+[node name="ThinkingLabel" type="Label" parent="NPC/CanvasLayer/ChatPanel/VBox"]
+layout_mode = 2
+text = "Думаю..."
+
+[node name="HBox" type="HBoxContainer" parent="NPC/CanvasLayer/ChatPanel/VBox"]
+layout_mode = 2
+
+[node name="InputField" type="LineEdit" parent="NPC/CanvasLayer/ChatPanel/VBox/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SendButton" type="Button" parent="NPC/CanvasLayer/ChatPanel/VBox/HBox"]
+layout_mode = 2
+text = "Отправить
+"
+
+[node name="OpenLlmNpc" type="Node" parent="NPC"]
+script = ExtResource("12_go7sj")
+state = {
+"quest_done": false
+}
+prompts = {
+"default": "Ты скелет в тёмном подземелье. Ты потерял свою любимую «счастливую косточку» и очень расстроен. Ты не помнишь точно какую именно, но уверен что она особенная. Если путник предлагает помощь — попроси найти её. Говори короткими фразами, 1-2 предложения.",
+"quest_done": "Ты скелет в тёмном подземелье. Путник нашёл и вернул тебе кость! Ты счастлив и безмерно благодарен. Говори короткими фразами, 1-2 предложения. Ты хочешь рассказать путнику про тролля, который охраняет сокровища на -2 уровне подземелья. В благодарность ты дал ему ключ от сокровщницы."
+}
+quests = {
+"default": "find_bone"
+}
+rewards = {
+"quest_done": "bone_returned"
+}
+metadata/_custom_type_script = "uid://8o2577f5pw3t"
+
 [connection signal="body_entered" from="Trigger" to="Trigger" method="_on_body_entered"]
 
 [editable path="Player"]
+[editable path="Player/Hurtbox"]
+[editable path="Player/Hitbox"]
